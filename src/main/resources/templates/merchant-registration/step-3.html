@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buoc 3 - Xac nhan thong tin</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <section class="card">
+        <p class="eyebrow">RikkeiMall Partner Onboarding</p>
+        <h1>Xac nhan truoc khi luu DB</h1>
+        <div class="steps">
+            <span class="step done">1. Ca nhan</span>
+            <span class="step done">2. Gian hang</span>
+            <span class="step active">3. Xac nhan</span>
+        </div>
+
+        <div class="summary-grid">
+            <article class="summary-block">
+                <h2>Thong tin ca nhan</h2>
+                <dl>
+                    <div>
+                        <dt>Ho ten</dt>
+                        <dd th:text="${preview.fullName}"></dd>
+                    </div>
+                    <div>
+                        <dt>Email</dt>
+                        <dd th:text="${preview.email}"></dd>
+                    </div>
+                    <div>
+                        <dt>Dien thoai</dt>
+                        <dd th:text="${preview.phone}"></dd>
+                    </div>
+                    <div>
+                        <dt>Dia chi</dt>
+                        <dd th:text="${preview.personalAddress}"></dd>
+                    </div>
+                </dl>
+            </article>
+
+            <article class="summary-block">
+                <h2>Thong tin gian hang</h2>
+                <dl>
+                    <div>
+                        <dt>Ten shop</dt>
+                        <dd th:text="${preview.shopName}"></dd>
+                    </div>
+                    <div>
+                        <dt>Slug</dt>
+                        <dd th:text="${preview.shopSlug}"></dd>
+                    </div>
+                    <div>
+                        <dt>Loai hinh</dt>
+                        <dd th:text="${preview.businessType}"></dd>
+                    </div>
+                    <div>
+                        <dt>Ma so thue</dt>
+                        <dd th:text="${preview.taxCode}"></dd>
+                    </div>
+                    <div>
+                        <dt>Dia chi shop</dt>
+                        <dd th:text="${preview.shopAddress}"></dd>
+                    </div>
+                    <div>
+                        <dt>Mo ta</dt>
+                        <dd th:text="${preview.description} ?: 'Chua co mo ta'"></dd>
+                    </div>
+                </dl>
+            </article>
+        </div>
+
+        <form th:action="@{/merchant-registration/complete}" method="post" class="actions">
+            <a th:href="@{/merchant-registration/step-2}" class="ghost-button">Quay lai buoc 2</a>
+            <button type="submit">Hoan tat va luu Database</button>
+        </form>
+    </section>
+</main>
+</body>
+</html>

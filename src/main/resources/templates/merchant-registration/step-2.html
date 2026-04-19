@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buoc 2 - Thong tin gian hang</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <section class="card">
+        <p class="eyebrow">RikkeiMall Partner Onboarding</p>
+        <h1>Thong tin gian hang</h1>
+        <div class="steps">
+            <span class="step done">1. Ca nhan</span>
+            <span class="step active">2. Gian hang</span>
+            <span class="step">3. Xac nhan</span>
+        </div>
+
+        <form th:action="@{/merchant-registration/step-2}" th:object="${merchantRegistration}" method="post" class="form-grid">
+            <label>
+                Ten gian hang
+                <input type="text" th:field="*{shopName}" placeholder="A-Shop Official">
+                <small class="error" th:if="${#fields.hasErrors('shopName')}" th:errors="*{shopName}"></small>
+            </label>
+
+            <label>
+                Slug gian hang
+                <input type="text" th:field="*{shopSlug}" placeholder="a-shop-official">
+                <small class="error" th:if="${#fields.hasErrors('shopSlug')}" th:errors="*{shopSlug}"></small>
+            </label>
+
+            <label>
+                Loai hinh kinh doanh
+                <input type="text" th:field="*{businessType}" placeholder="Thoi trang">
+                <small class="error" th:if="${#fields.hasErrors('businessType')}" th:errors="*{businessType}"></small>
+            </label>
+
+            <label>
+                Ma so thue
+                <input type="text" th:field="*{taxCode}" placeholder="0101234567">
+                <small class="error" th:if="${#fields.hasErrors('taxCode')}" th:errors="*{taxCode}"></small>
+            </label>
+
+            <label class="full-width">
+                Dia chi gian hang
+                <input type="text" th:field="*{shopAddress}" placeholder="Kho hoac diem gui hang">
+                <small class="error" th:if="${#fields.hasErrors('shopAddress')}" th:errors="*{shopAddress}"></small>
+            </label>
+
+            <label class="full-width">
+                Mo ta gian hang
+                <textarea th:field="*{description}" rows="4" placeholder="Gioi thieu ngan ve san pham va nang luc van hanh"></textarea>
+                <small class="error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></small>
+            </label>
+
+            <div class="actions full-width">
+                <a th:href="@{/merchant-registration/step-1}" class="ghost-button">Quay lai buoc 1</a>
+                <button type="submit">Tiep sang buoc 3</button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

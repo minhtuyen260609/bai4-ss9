@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buoc 1 - Thong tin ca nhan</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <section class="card">
+        <p class="eyebrow">RikkeiMall Partner Onboarding</p>
+        <h1>Dang ky nha ban hang</h1>
+        <div class="steps">
+            <span class="step active">1. Ca nhan</span>
+            <span class="step">2. Gian hang</span>
+            <span class="step">3. Xac nhan</span>
+        </div>
+
+        <form th:action="@{/merchant-registration/step-1}" th:object="${merchantRegistration}" method="post" class="form-grid">
+            <label>
+                Ho va ten
+                <input type="text" th:field="*{fullName}" placeholder="Nguyen Van A">
+                <small class="error" th:if="${#fields.hasErrors('fullName')}" th:errors="*{fullName}"></small>
+            </label>
+
+            <label>
+                Email
+                <input type="email" th:field="*{email}" placeholder="seller@rikkei.vn">
+                <small class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></small>
+            </label>
+
+            <label>
+                So dien thoai
+                <input type="text" th:field="*{phone}" placeholder="0987654321">
+                <small class="error" th:if="${#fields.hasErrors('phone')}" th:errors="*{phone}"></small>
+            </label>
+
+            <label class="full-width">
+                Dia chi ca nhan
+                <input type="text" th:field="*{personalAddress}" placeholder="So nha, duong, quan huyen, tinh thanh">
+                <small class="error" th:if="${#fields.hasErrors('personalAddress')}" th:errors="*{personalAddress}"></small>
+            </label>
+
+            <div class="actions full-width">
+                <button type="submit">Tiep sang buoc 2</button>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

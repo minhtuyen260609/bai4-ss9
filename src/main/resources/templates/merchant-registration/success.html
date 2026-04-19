@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dang ky thanh cong</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+<main class="shell">
+    <section class="card success-card">
+        <p class="eyebrow">Registration Completed</p>
+        <h1>Dang ky gian hang thanh cong</h1>
+        <p class="success-line">
+            Shop <strong th:text="${shopName} ?: 'moi'"></strong> da duoc luu vao DB
+            voi ma <strong th:text="${merchantId} ?: 'N/A'"></strong>.
+        </p>
+        <p class="note">
+            Session tam da duoc don bang <code>SessionStatus.setComplete()</code> de tranh du lieu bo do tiep tuc chiem RAM.
+        </p>
+        <div class="actions">
+            <a th:href="@{/merchant-registration/step-1}" class="ghost-button">Tao ho so moi</a>
+        </div>
+    </section>
+</main>
+</body>
+</html>
